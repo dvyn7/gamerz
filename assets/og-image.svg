@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="540" y="240" width="120" height="120" rx="24" fill="#2563eb"/>
+  <path d="M600 270L620 290H580L600 270ZM640 300L660 320L640 340V300ZM560 300V340L540 320L560 300ZM600 370L580 350H620L600 370ZM600 310C588.954 310 580 318.954 580 330C580 341.046 588.954 350 600 350C611.046 350 620 341.046 620 330C620 318.954 611.046 310 600 310Z" fill="white"/>
+  <text x="680" y="348" font-family="Inter, -apple-system, sans-serif" font-size="80" font-weight="800" fill="white" letter-spacing="-3">GAMER</text>
+  <text x="1050" y="348" font-family="Inter, -apple-system, sans-serif" font-size="80" font-weight="800" fill="#2563eb" letter-spacing="-3">Z</text>
+  <text x="600" y="420" font-family="Inter, -apple-system, sans-serif" font-size="28" fill="#64748b" text-anchor="middle" letter-spacing="2">МАГАЗИН ИГРОВЫХ ПРИСТАВОК И ВИДЕОИГР</text>
+  <text x="600" y="465" font-family="Inter, -apple-system, sans-serif" font-size="22" fill="#475569" text-anchor="middle">PlayStation · Xbox · Nintendo · PC · Доставка по Казахстану</text>
+</svg>

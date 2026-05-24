@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#2563eb"/>
+  <path d="M24 10L30 16H18L24 10ZM32 18L38 24L32 30V18ZM16 18V30L10 24L16 18ZM24 38L18 32H30L24 38ZM24 16C20.134 16 17 19.134 17 23C17 26.866 20.134 30 24 30C27.866 30 31 26.866 31 23C31 19.134 27.866 16 24 16Z" fill="white"/>
+  <text x="58" y="34" font-family="Inter, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#0f172a" letter-spacing="-1">GAMER</text>
+  <text x="148" y="34" font-family="Inter, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#2563eb" letter-spacing="-1">Z</text>
+</svg>
