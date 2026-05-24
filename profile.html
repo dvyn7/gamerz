@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — GAMERZ</title>
+  <meta name="description" content="Управление аккаунтом GAMERZ">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="Gamerz.png">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <img src="Gamerz.png" alt="GAMERZ" width="140" height="36" style="height:36px;width:auto">
+      </a>
+      <nav class="nav">
+        <a href="/">Главная</a>
+        <a href="#" id="logoutBtn" class="nav-logout">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card" id="profileCard">
+      <div id="profileLoading" style="text-align:center;padding:3rem 0">
+        <p>Загрузка профиля...</p>
+      </div>
+
+      <div id="profileContent" style="display:none">
+        <div style="text-align:center;margin-bottom:2rem">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;margin:0 auto 1rem;font-weight:700" id="profileAvatar">?</div>
+          <h1 class="auth-title" id="profileName">Пользователь</h1>
+          <p class="auth-subtitle" id="profileEmail">email@example.com</p>
+        </div>
+
+        <form id="profileForm" class="auth-form">
+          <div class="form-group">
+            <label for="displayName">Имя</label>
+            <input type="text" id="displayName" placeholder="Ваше имя">
+          </div>
+          <div id="profileError" class="auth-error"></div>
+          <div id="profileSuccess" class="auth-success"></div>
+          <button type="submit" id="saveBtn" class="btn btn-primary auth-submit">Сохранить</button>
+        </form>
+
+        <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border);text-align:center">
+          <button id="logoutBtnProfile" class="btn btn-secondary" style="color:var(--text);border-color:var(--border)">Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/supabase-config.js"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module">
+    import '/js/supabase.js';
+
+    async function loadProfile() {
+      const session = await window.auth.getSession();
+      if (!session) {
+        window.location.href = '/login.html?redirect=/profile.html';
+        return;
+      }
+
+      const user = session.user;
+      document.getElementById('profileLoading').style.display = 'none';
+      document.getElementById('profileContent').style.display = 'block';
+
+      const name = user.user_metadata?.display_name || '';
+      const email = user.email || '';
+      document.getElementById('profileName').textContent = name || 'Пользователь';
+      document.getElementById('profileEmail').textContent = email;
+      document.getElementById('profileAvatar').textContent = (name || email)[0].toUpperCase();
+      document.getElementById('displayName').value = name;
+    }
+
+    loadProfile();
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('displayName').value.trim();
+      const errorEl = document.getElementById('profileError');
+      const successEl = document.getElementById('profileSuccess');
+      const btn = document.getElementById('saveBtn');
+
+      errorEl.textContent = '';
+      successEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Сохранение...';
+
+      const { error } = await window.auth.updateProfile(name);
+
+      if (error) {
+        errorEl.textContent = error.message;
+        btn.disabled = false;
+        btn.textContent = 'Сохранить';
+        return;
+      }
+
+      document.getElementById('profileName').textContent = name || 'Пользователь';
+      successEl.textContent = 'Профиль обновлён';
+      btn.disabled = false;
+      btn.textContent = 'Сохранить';
+
+      setTimeout(() => { successEl.textContent = ''; }, 3000);
+    });
+
+    async function handleLogout() {
+      await window.auth.signOut();
+      window.location.href = '/';
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); handleLogout(); });
+    document.getElementById('logoutBtnProfile').addEventListener('click', handleLogout);
+  </script>
+</body>
+</html>
